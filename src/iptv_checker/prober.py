@@ -63,7 +63,13 @@ class StreamProber:
 
     async def _probe_with_sem(self, url: str, sem: asyncio.Semaphore) -> ProbeResult:
         async with sem:
-            return await self.probe_one(url)
+            try:
+                return await asyncio.wait_for(
+                    self.probe_one(url),
+                    timeout=self.settings.probe_timeout_sec,
+                )
+            except asyncio.TimeoutError:
+                return ProbeResult(url=url, ok=False, error="probe_timeout")
 
     async def probe_one(self, url: str) -> ProbeResult:
         try:

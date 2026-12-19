@@ -118,6 +118,17 @@ class TestProberAndState(unittest.TestCase):
             self.assertIn(url, reloaded.records)
             self.assertEqual(reloaded.records[url].success_count, 1)
 
+    def test_probe_hard_timeout(self) -> None:
+        class SlowClient:
+            async def fetch_sample(self, url: str, **kwargs):
+                await asyncio.sleep(1.0)
+                return HttpSample(200, url, "video/mp2t", b"\x47" * 512, 1000.0)
+
+        prober = StreamProber(SlowClient(), Settings(probe_timeout_sec=0.05))  # type: ignore[arg-type]
+        results = asyncio.run(prober.probe_many(["http://slow.example.com/live.ts"]))
+        self.assertFalse(results["http://slow.example.com/live.ts"].ok)
+        self.assertEqual(results["http://slow.example.com/live.ts"].error, "probe_timeout")
+
 
 if __name__ == "__main__":
     unittest.main()

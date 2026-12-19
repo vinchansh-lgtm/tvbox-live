@@ -31,12 +31,13 @@ DEFAULT_BLACKLIST_KEYWORDS = [
 
 @dataclass
 class Settings:
-    concurrency: int = 40
-    connect_timeout_sec: float = 5.0
-    read_timeout_sec: float = 6.0
+    concurrency: int = 80
+    connect_timeout_sec: float = 3.5
+    read_timeout_sec: float = 4.0
+    probe_timeout_sec: float = 8.0
     fetch_timeout_sec: float = 15.0
     max_streams_per_channel: int = 5
-    max_probe_urls: int = 2500
+    max_probe_urls: int = 1500
     allow_ipv6: bool = True
     verify_hls_segment: bool = True
     circuit_breaker_failures: int = 3
@@ -58,6 +59,7 @@ class Settings:
             concurrency=int(data.get("concurrency", defaults.concurrency)),
             connect_timeout_sec=float(data.get("connect_timeout_sec", defaults.connect_timeout_sec)),
             read_timeout_sec=float(data.get("read_timeout_sec", defaults.read_timeout_sec)),
+            probe_timeout_sec=float(data.get("probe_timeout_sec", defaults.probe_timeout_sec)),
             fetch_timeout_sec=float(data.get("fetch_timeout_sec", defaults.fetch_timeout_sec)),
             max_streams_per_channel=int(data.get("max_streams_per_channel", defaults.max_streams_per_channel)),
             max_probe_urls=int(data.get("max_probe_urls", defaults.max_probe_urls)),

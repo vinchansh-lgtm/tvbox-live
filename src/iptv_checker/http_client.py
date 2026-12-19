@@ -57,6 +57,7 @@ class AsyncHttpClient:
                 timeout=timeout,
                 limits=limits,
                 follow_redirects=True,
+                max_redirects=5,
                 headers={"User-Agent": self.user_agent},
                 verify=False,
             )
