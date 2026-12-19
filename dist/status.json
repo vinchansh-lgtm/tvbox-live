@@ -1,26 +1,48 @@
 {
-  "generated_at": "2026-12-19T14:19:59Z",
+  "generated_at": "2026-12-19T14:52:48Z",
   "published": true,
   "abort_reason": null,
-  "upstream_total": 6,
-  "upstream_ok": 6,
-  "raw_entries": 153,
-  "unique_urls": 153,
-  "probed_urls": 153,
+  "upstream_total": 8,
+  "upstream_ok": 8,
+  "raw_entries": 2284,
+  "unique_urls": 2184,
+  "probed_urls": 1500,
   "skipped_cooldown": 0,
-  "healthy_urls": 43,
-  "output_channels": 41,
-  "output_streams": 43,
+  "healthy_urls": 780,
+  "output_channels": 97,
+  "output_streams": 389,
   "group_counts": {
-    "央视频道": 32,
+    "央视频道": 186,
+    "卫视频道": 192,
     "港澳台频道": 11
   },
   "upstreams": [
     {
-      "name": "fanmingming-ipv6",
-      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+      "name": "vbskycn-ipv4",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
       "ok": true,
-      "parsed_count": 82,
+      "parsed_count": 308,
+      "error": ""
+    },
+    {
+      "name": "ccsh-live",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+      "ok": true,
+      "parsed_count": 5223,
+      "error": ""
+    },
+    {
+      "name": "joevess-ipv4",
+      "url": "https://raw.githubusercontent.com/joevess/IPTV/main/m3u/iptv.m3u",
+      "ok": true,
+      "parsed_count": 0,
+      "error": ""
+    },
+    {
+      "name": "YanG-1989-Gather",
+      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+      "ok": true,
+      "parsed_count": 123,
       "error": ""
     },
     {
@@ -49,13 +71,6 @@
       "url": "https://iptv-org.github.io/iptv/countries/mo.m3u",
       "ok": true,
       "parsed_count": 7,
-      "error": ""
-    },
-    {
-      "name": "YanG-1989-Gather",
-      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
-      "ok": true,
-      "parsed_count": 123,
       "error": ""
     }
   ]
