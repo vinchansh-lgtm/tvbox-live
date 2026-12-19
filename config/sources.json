@@ -1,25 +1,46 @@
 {
   "sources": [
     {
-      "name": "fanmingming-ipv6",
-      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+      "name": "vbskycn-ipv4",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
       "format": "m3u",
       "enabled": true,
       "priority": 10
+    },
+    {
+      "name": "ccsh-live",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+      "format": "m3u",
+      "enabled": true,
+      "priority": 15
+    },
+    {
+      "name": "joevess-ipv4",
+      "url": "https://raw.githubusercontent.com/joevess/IPTV/main/m3u/iptv.m3u",
+      "format": "m3u",
+      "enabled": true,
+      "priority": 20
+    },
+    {
+      "name": "YanG-1989-Gather",
+      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+      "format": "m3u",
+      "enabled": true,
+      "priority": 25
     },
     {
       "name": "iptv-org-cn",
       "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "format": "m3u",
       "enabled": true,
-      "priority": 20
+      "priority": 30
     },
     {
       "name": "iptv-org-hk",
       "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
       "format": "m3u",
       "enabled": true,
-      "priority": 20,
+      "priority": 30,
       "default_group": "港澳台频道"
     },
     {
@@ -27,7 +48,7 @@
       "url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
       "format": "m3u",
       "enabled": true,
-      "priority": 20,
+      "priority": 30,
       "default_group": "港澳台频道"
     },
     {
@@ -35,15 +56,15 @@
       "url": "https://iptv-org.github.io/iptv/countries/mo.m3u",
       "format": "m3u",
       "enabled": true,
-      "priority": 20,
+      "priority": 30,
       "default_group": "港澳台频道"
     },
     {
-      "name": "YanG-1989-Gather",
-      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+      "name": "fanmingming-ipv6",
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
       "format": "m3u",
-      "enabled": true,
-      "priority": 30
+      "enabled": false,
+      "priority": 40
     }
   ]
 }

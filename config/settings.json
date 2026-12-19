@@ -5,7 +5,7 @@
   "fetch_timeout_sec": 15.0,
   "max_streams_per_channel": 5,
   "max_probe_urls": 2500,
-  "allow_ipv6": true,
+  "allow_ipv6": false,
   "verify_hls_segment": true,
   "circuit_breaker_failures": 3,
   "cooldown_hours": 12,

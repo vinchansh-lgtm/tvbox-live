@@ -30,6 +30,9 @@ class TestParserAndNormalizer(unittest.TestCase):
         self.assertEqual(normalize_channel_name("中央一套", self.settings.channel_aliases), "CCTV1")
         self.assertEqual(normalize_channel_name("湖南卫视 (4K 高清)"), "湖南卫视")
         self.assertEqual(normalize_channel_name("CCTV风云剧场HD"), "CCTV风云剧场")
+        self.assertEqual(normalize_channel_name("CCTV Storm Football"), "CCTV风云足球")
+        self.assertEqual(normalize_channel_name("Hunan Satellite TV (1080p)"), "湖南卫视")
+        self.assertEqual(normalize_channel_name("Dragon TV"), "东方卫视")
 
     def test_classify_channel(self) -> None:
         self.assertEqual(classify_channel("CCTV1"), "央视频道")

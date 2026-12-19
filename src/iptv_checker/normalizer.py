@@ -33,10 +33,68 @@ _CCTV_NAMED_MAP = {
     "高尔夫网球": "CCTV高尔夫网球",
     "电视指南": "CCTV电视指南",
     "女性时尚": "CCTV女性时尚",
+    "卫生健康": "CCTV卫生健康",
+    "cctv storm theater": "CCTV风云剧场",
+    "cctv the first theater": "CCTV第一剧场",
+    "cctv nostalgia theater": "CCTV怀旧剧场",
+    "cctv world geography": "CCTV世界地理",
+    "cctv storm music": "CCTV风云音乐",
+    "cctv storm football": "CCTV风云足球",
+    "cctv weapon & technology": "CCTV兵器科技",
+    "cctv culture of quality": "CCTV文化精品",
+    "cctv billiards": "CCTV央视台球",
+    "cctv golf & tennis": "CCTV高尔夫网球",
+    "cctv women's fashion": "CCTV女性时尚",
+    "cctv health": "CCTV卫生健康",
+}
+
+_ENGLISH_WEISHI_MAP = {
+    "hunan satellite tv": "湖南卫视",
+    "hunan tv": "湖南卫视",
+    "zhejiang satellite tv": "浙江卫视",
+    "zhejiang tv": "浙江卫视",
+    "jiangsu satellite tv": "江苏卫视",
+    "jiangsu tv": "江苏卫视",
+    "dragon tv": "东方卫视",
+    "shanghai dragon tv": "东方卫视",
+    "beijing satellite tv": "北京卫视",
+    "beijing tv": "北京卫视",
+    "shenzhen satellite tv": "深圳卫视",
+    "shenzhen tv": "深圳卫视",
+    "guangdong satellite tv": "广东卫视",
+    "guangdong tv": "广东卫视",
+    "anhui satellite tv": "安徽卫视",
+    "shandong satellite tv": "山东卫视",
+    "sichuan satellite tv": "四川卫视",
+    "tianjin satellite tv": "天津卫视",
+    "hubei satellite tv": "湖北卫视",
+    "henan satellite tv": "河南卫视",
+    "hebei satellite tv": "河北卫视",
+    "liaoning satellite tv": "辽宁卫视",
+    "heilongjiang satellite tv": "黑龙江卫视",
+    "jilin satellite tv": "吉林卫视",
+    "jiangxi satellite tv": "江西卫视",
+    "southeast tv": "东南卫视",
+    "fujian southeast tv": "东南卫视",
+    "guangxi satellite tv": "广西卫视",
+    "yunnan satellite tv": "云南卫视",
+    "guizhou satellite tv": "贵州卫视",
+    "chongqing satellite tv": "重庆卫视",
+    "shaanxi satellite tv": "陕西卫视",
+    "shanxi satellite tv": "山西卫视",
+    "gansu satellite tv": "甘肃卫视",
+    "qinghai satellite tv": "青海卫视",
+    "ningxia satellite tv": "宁夏卫视",
+    "xinjiang satellite tv": "新疆卫视",
+    "tibet satellite tv": "西藏卫视",
+    "xizang satellite tv": "西藏卫视",
+    "inner mongolia satellite tv": "内蒙古卫视",
+    "hainan satellite tv": "海南卫视",
 }
 
 _WEISHI_HINTS = (
     "卫视",
+    "satellite tv",
 )
 
 _HK_TW_HINTS = (
@@ -136,8 +194,13 @@ def normalize_channel_name(raw_name: str, aliases: dict[str, str] | None = None)
 
     # Direct match for named CCTV specialty channels before stripping
     upper_compact = re.sub(r"[\s\-_]+", "", name).upper()
+    lower_name = name.lower()
     for key, canonical in _CCTV_NAMED_MAP.items():
-        if key in name:
+        if key in lower_name:
+            return canonical
+
+    for key, canonical in _ENGLISH_WEISHI_MAP.items():
+        if key in lower_name:
             return canonical
 
     # Normalize numbered CCTV channels (CCTV-01 综合 -> CCTV1, CCTV-5+ -> CCTV5+)
