@@ -1,0 +1,47 @@
+{
+  "concurrency": 40,
+  "connect_timeout_sec": 5.0,
+  "read_timeout_sec": 6.0,
+  "fetch_timeout_sec": 15.0,
+  "max_streams_per_channel": 5,
+  "max_probe_urls": 2500,
+  "allow_ipv6": true,
+  "verify_hls_segment": true,
+  "circuit_breaker_failures": 3,
+  "cooldown_hours": 12,
+  "stale_days": 7,
+  "min_valid_streams_to_publish": 10,
+  "epg_url": "https://epg.112114.xyz/pp.xml",
+  "live_base_url": "",
+  "user_agent": "okhttp/4.12.0",
+  "keep_unknown_groups": false,
+  "group_order": [
+    "央视频道",
+    "卫视频道",
+    "港澳台频道"
+  ],
+  "blacklist_keywords": [
+    "购物",
+    "测试",
+    "test",
+    "广告",
+    "导视"
+  ],
+  "channel_aliases": {
+    "中央一套": "CCTV1",
+    "中央二套": "CCTV2",
+    "中央三套": "CCTV3",
+    "中央四套": "CCTV4",
+    "中央五套": "CCTV5",
+    "中央六套": "CCTV6",
+    "中央七套": "CCTV7",
+    "中央八套": "CCTV8",
+    "中央九套": "CCTV9",
+    "中央十套": "CCTV10",
+    "中央十一套": "CCTV11",
+    "中央十二套": "CCTV12",
+    "中央十三套": "CCTV13",
+    "凤凰中文": "凤凰卫视中文台",
+    "凤凰资讯": "凤凰卫视资讯台"
+  }
+}
