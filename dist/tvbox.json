@@ -1,0 +1,14 @@
+{
+  "lives": [
+    {
+      "name": "自动巡检直播源",
+      "type": 0,
+      "url": "https://raw.githubusercontent.com/vinchansh-lgtm/tvbox-live/main/dist/live.txt",
+      "playerType": 1,
+      "ua": "okhttp/4.12.0",
+      "epg": "https://epg.112114.xyz/pp.xml"
+    }
+  ],
+  "sites": [],
+  "parses": []
+}

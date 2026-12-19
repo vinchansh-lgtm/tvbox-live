@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-19T14:19:59Z",
+  "published": true,
+  "abort_reason": null,
+  "upstream_total": 6,
+  "upstream_ok": 6,
+  "raw_entries": 153,
+  "unique_urls": 153,
+  "probed_urls": 153,
+  "skipped_cooldown": 0,
+  "healthy_urls": 43,
+  "output_channels": 41,
+  "output_streams": 43,
+  "group_counts": {
+    "央视频道": 32,
+    "港澳台频道": 11
+  },
+  "upstreams": [
+    {
+      "name": "fanmingming-ipv6",
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+      "ok": true,
+      "parsed_count": 82,
+      "error": ""
+    },
+    {
+      "name": "iptv-org-cn",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "ok": true,
+      "parsed_count": 158,
+      "error": ""
+    },
+    {
+      "name": "iptv-org-hk",
+      "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
+      "ok": true,
+      "parsed_count": 18,
+      "error": ""
+    },
+    {
+      "name": "iptv-org-tw",
+      "url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
+      "ok": true,
+      "parsed_count": 31,
+      "error": ""
+    },
+    {
+      "name": "iptv-org-mo",
+      "url": "https://iptv-org.github.io/iptv/countries/mo.m3u",
+      "ok": true,
+      "parsed_count": 7,
+      "error": ""
+    },
+    {
+      "name": "YanG-1989-Gather",
+      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+      "ok": true,
+      "parsed_count": 123,
+      "error": ""
+    }
+  ]
+}
