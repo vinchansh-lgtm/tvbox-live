@@ -1,0 +1,55 @@
+name: Update Legado Book Sources
+
+on:
+  schedule:
+    # Run every 12 hours (UTC)
+    - cron: "30 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-legado-sources
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Legado book source aggregation & health check
+        run: python legado_main.py
+
+      - name: Print run summary
+        if: always()
+        run: |
+          if [ -f dist/legado/status.json ]; then
+            cat dist/legado/status.json
+          fi
+
+      - name: Commit and push updated book sources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/legado/ state/legado_health_state.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(legado): auto update verified mainland web-novel book sources"
+          git pull --rebase origin main
+          git push

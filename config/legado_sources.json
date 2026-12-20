@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "name": "XIU2-Yuedu",
+      "url": "https://raw.githubusercontent.com/XIU2/Yuedu/master/shuyuan",
+      "enabled": true,
+      "priority": 10
+    },
+    {
+      "name": "liufuyou-yck-novel",
+      "url": "https://raw.githubusercontent.com/liufuyou/read/main/sources/yck-novel.json",
+      "enabled": true,
+      "priority": 20
+    },
+    {
+      "name": "liufuyou-yiove-novel",
+      "url": "https://raw.githubusercontent.com/liufuyou/read/main/sources/yiove-novel.json",
+      "enabled": true,
+      "priority": 30
+    }
+  ]
+}

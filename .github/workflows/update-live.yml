@@ -53,4 +53,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore(live): auto update verified IPTV playlists"
+          git pull --rebase origin main
           git push
