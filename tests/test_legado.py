@@ -18,7 +18,8 @@ from legado_checker.filter import (
     is_mainland_web_novel_source,
     parse_legado_json,
 )
-from legado_checker.models import LegadoUpstream
+from legado_checker.generator import build_legado_payload, prioritize_hot_explore_tabs
+from legado_checker.models import BookSourceEntry, LegadoUpstream, RankedBookSource
 from legado_checker.pipeline import run_legado_pipeline
 from legado_checker.prober import BookSourceProber, build_simple_search_url
 
@@ -234,6 +235,44 @@ class TestLegadoChecker(unittest.TestCase):
             self.assertEqual(all_sources[0]["customOrder"], 1)
             self.assertIn("精选网文", all_sources[0]["bookSourceGroup"])
             self.assertEqual(top_sources[0]["bookSourceName"], "极速笔趣阁")
+
+    def test_hot_recommend_priority_and_explore_reordering(self) -> None:
+        reordered = prioritize_hot_explore_tabs(
+            "玄幻::/xh.html\n都市::/ds.html\n热门排行::/hot.html\n最近更新::/new.html"
+        )
+        self.assertTrue(reordered.startswith("热门排行::/hot.html\n最近更新::/new.html"))
+
+        # Hot-recommendation explore source must rank ahead of faster search-only source
+        fast_search_only = RankedBookSource(
+            entry=BookSourceEntry(
+                canonical_url="https://fast.example.com",
+                name="仅搜索快源",
+                group="网文",
+                raw=_make_raw_source(name="仅搜索快源", url="https://fast.example.com"),
+                source_name="u",
+            ),
+            latency_ms=50.0,
+            score=99.0,
+        )
+        hot_raw = _make_raw_source(name="热门榜书源", url="https://hot.example.com")
+        hot_raw["exploreUrl"] = "玄幻::/1.html\n人气热门榜::/hot.html\n完本推荐::/done.html"
+        hot_explore = RankedBookSource(
+            entry=BookSourceEntry(
+                canonical_url="https://hot.example.com",
+                name="热门榜书源",
+                group="网文",
+                raw=hot_raw,
+                source_name="u",
+            ),
+            latency_ms=300.0,
+            score=95.0,
+        )
+
+        payload = build_legado_payload([fast_search_only, hot_explore], self.settings)
+        self.assertEqual(payload[0]["bookSourceName"], "热门榜书源")
+        self.assertTrue(payload[0]["enabledExplore"])
+        self.assertIn("热门发现", payload[0]["bookSourceGroup"])
+        self.assertTrue(payload[0]["exploreUrl"].startswith("人气热门榜::/hot.html"))
 
 
 if __name__ == "__main__":

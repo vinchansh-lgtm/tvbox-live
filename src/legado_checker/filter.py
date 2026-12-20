@@ -82,7 +82,8 @@ def is_mainland_web_novel_source(raw: dict[str, Any], settings: LegadoSettings) 
     if str(raw.get("loginUrl") or "").strip():
         return False
 
-    haystack = f"{name} {group} {comment}".lower()
+    explore_sample = str(raw.get("exploreUrl") or "")[:300]
+    haystack = f"{name} {group} {comment} {explore_sample}".lower()
     for kw in settings.blacklist_keywords:
         if kw and kw.lower() in haystack:
             return False
