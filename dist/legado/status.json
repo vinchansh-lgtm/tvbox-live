@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-20T08:50:49Z",
+  "published": true,
+  "abort_reason": null,
+  "upstream_total": 3,
+  "upstream_ok": 3,
+  "raw_sources": 1003,
+  "filtered_sources": 775,
+  "unique_sources": 426,
+  "probed_sources": 426,
+  "skipped_cooldown": 0,
+  "healthy_sources": 109,
+  "top_sources": 100,
+  "upstreams": [
+    {
+      "name": "XIU2-Yuedu",
+      "url": "https://raw.githubusercontent.com/XIU2/Yuedu/master/shuyuan",
+      "ok": true,
+      "raw_count": 22,
+      "kept_count": 9,
+      "error": ""
+    },
+    {
+      "name": "liufuyou-yck-novel",
+      "url": "https://raw.githubusercontent.com/liufuyou/read/main/sources/yck-novel.json",
+      "ok": true,
+      "raw_count": 267,
+      "kept_count": 158,
+      "error": ""
+    },
+    {
+      "name": "liufuyou-yiove-novel",
+      "url": "https://raw.githubusercontent.com/liufuyou/read/main/sources/yiove-novel.json",
+      "ok": true,
+      "raw_count": 714,
+      "kept_count": 608,
+      "error": ""
+    }
+  ]
+}
