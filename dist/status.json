@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-20T00:25:39Z",
+  "generated_at": "2026-12-20T06:34:49Z",
   "published": true,
   "abort_reason": null,
   "upstream_total": 8,
   "upstream_ok": 8,
-  "raw_entries": 2293,
-  "unique_urls": 2191,
+  "raw_entries": 2290,
+  "unique_urls": 2190,
   "probed_urls": 1500,
-  "skipped_cooldown": 3,
-  "healthy_urls": 791,
-  "output_channels": 100,
-  "output_streams": 400,
+  "skipped_cooldown": 618,
+  "healthy_urls": 1152,
+  "output_channels": 177,
+  "output_streams": 654,
   "group_counts": {
     "央视频道": 187,
-    "卫视频道": 202,
-    "港澳台频道": 11
+    "卫视频道": 208,
+    "港澳台频道": 259
   },
   "upstreams": [
     {
       "name": "vbskycn-ipv4",
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
       "ok": true,
-      "parsed_count": 334,
+      "parsed_count": 330,
       "error": ""
     },
     {
