@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-19T18:24:17Z",
+  "generated_at": "2026-12-20T00:25:39Z",
   "published": true,
   "abort_reason": null,
   "upstream_total": 8,
   "upstream_ok": 8,
-  "raw_entries": 2286,
-  "unique_urls": 2186,
+  "raw_entries": 2293,
+  "unique_urls": 2191,
   "probed_urls": 1500,
-  "skipped_cooldown": 0,
-  "healthy_urls": 807,
-  "output_channels": 98,
-  "output_streams": 401,
+  "skipped_cooldown": 3,
+  "healthy_urls": 791,
+  "output_channels": 100,
+  "output_streams": 400,
   "group_counts": {
-    "央视频道": 186,
-    "卫视频道": 204,
+    "央视频道": 187,
+    "卫视频道": 202,
     "港澳台频道": 11
   },
   "upstreams": [
@@ -21,14 +21,14 @@
       "name": "vbskycn-ipv4",
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
       "ok": true,
-      "parsed_count": 313,
+      "parsed_count": 334,
       "error": ""
     },
     {
       "name": "ccsh-live",
       "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
       "ok": true,
-      "parsed_count": 5223,
+      "parsed_count": 5202,
       "error": ""
     },
     {
