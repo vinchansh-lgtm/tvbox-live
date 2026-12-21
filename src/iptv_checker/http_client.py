@@ -4,6 +4,7 @@ import asyncio
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Optional
 
@@ -41,6 +42,7 @@ class AsyncHttpClient:
         self.read_timeout = read_timeout
         self.max_connections = max_connections
         self._client: Optional[object] = None
+        self._executor: Optional[ThreadPoolExecutor] = None
 
     async def __aenter__(self) -> AsyncHttpClient:
         if httpx is not None:
@@ -62,12 +64,17 @@ class AsyncHttpClient:
                 headers={"User-Agent": self.user_agent},
                 verify=False,
             )
+        else:
+            self._executor = ThreadPoolExecutor(max_workers=max(16, self.max_connections))
         return self
 
     async def __aexit__(self, exc_type, exc, tb) -> None:
         if self._client is not None:
             await self._client.aclose()  # type: ignore[attr-defined]
             self._client = None
+        if self._executor is not None:
+            self._executor.shutdown(wait=False)
+            self._executor = None
 
     async def fetch_text(
         self,
@@ -102,7 +109,9 @@ class AsyncHttpClient:
                 headers=headers,
                 timeout=timeout,
             )
-        return await asyncio.to_thread(
+        loop = asyncio.get_running_loop()
+        return await loop.run_in_executor(
+            self._executor,
             self._fetch_sample_urllib,
             url,
             max_bytes,

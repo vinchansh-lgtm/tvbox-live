@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from urllib.parse import urljoin
 
 from .config import Settings
 from .http_client import AsyncHttpClient
 from .models import ProbeResult
+
+logger = logging.getLogger("iptv_checker")
 
 _HTML_MARKERS = (b"<!doctype html", b"<html", b"<head>", b"<title>")
 _M3U8_MAX_BYTES = 256 * 1024
@@ -57,7 +60,21 @@ class StreamProber:
 
     async def probe_many(self, urls: list[str]) -> dict[str, ProbeResult]:
         sem = asyncio.Semaphore(max(1, self.settings.concurrency))
-        tasks = [self._probe_with_sem(u, sem) for u in urls]
+        total = len(urls)
+        done = 0
+        ok_count = 0
+
+        async def _tracked(u: str) -> ProbeResult:
+            nonlocal done, ok_count
+            res = await self._probe_with_sem(u, sem)
+            done += 1
+            if res.ok:
+                ok_count += 1
+            if total >= 200 and (done % 250 == 0 or done == total):
+                logger.info("Probe progress: %d/%d (healthy so far: %d)", done, total, ok_count)
+            return res
+
+        tasks = [_tracked(u) for u in urls]
         results = await asyncio.gather(*tasks)
         return {res.url: res for res in results}
 
