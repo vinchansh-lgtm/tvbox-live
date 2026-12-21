@@ -1,0 +1,63 @@
+{
+  "concurrency": 60,
+  "connect_timeout_sec": 3.0,
+  "read_timeout_sec": 3.5,
+  "probe_timeout_sec": 6.5,
+  "fetch_timeout_sec": 15.0,
+  "max_streams_per_channel": 5,
+  "max_ipv6_streams_per_channel": 3,
+  "max_probe_urls": 2500,
+  "allow_ipv6": true,
+  "verify_hls_segment": true,
+  "segment_sample_bytes": 65536,
+  "min_speed_kbps": 80.0,
+  "circuit_breaker_failures": 3,
+  "cooldown_hours": 6,
+  "stale_days": 7,
+  "min_valid_streams_to_publish": 10,
+  "epg_url": "https://epg.112114.xyz/pp.xml",
+  "live_base_url": "https://raw.githubusercontent.com/vinchansh-lgtm/tvbox-live/main/dist",
+  "user_agent": "okhttp/4.12.0",
+  "keep_unknown_groups": false,
+  "prefer_china_direct": false,
+  "preferred_hosts": [],
+  "deprioritized_hosts": [],
+  "blocked_hosts": [
+    "2409:8087:8:21::18",
+    "vd2.bdstatic.com",
+    "txmov2.a.kwimgs.com"
+  ],
+  "group_order": [
+    "央视频道",
+    "卫视频道",
+    "港澳台频道"
+  ],
+  "blacklist_keywords": [
+    "购物",
+    "测试",
+    "test",
+    "广告",
+    "导视",
+    "支持作者",
+    "关注",
+    "公众号",
+    "通知"
+  ],
+  "channel_aliases": {
+    "中央一套": "CCTV1",
+    "中央二套": "CCTV2",
+    "中央三套": "CCTV3",
+    "中央四套": "CCTV4",
+    "中央五套": "CCTV5",
+    "中央六套": "CCTV6",
+    "中央七套": "CCTV7",
+    "中央八套": "CCTV8",
+    "中央九套": "CCTV9",
+    "中央十套": "CCTV10",
+    "中央十一套": "CCTV11",
+    "中央十二套": "CCTV12",
+    "中央十三套": "CCTV13",
+    "凤凰中文": "凤凰卫视中文台",
+    "凤凰资讯": "凤凰卫视资讯台"
+  }
+}

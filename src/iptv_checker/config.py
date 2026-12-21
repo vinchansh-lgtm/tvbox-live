@@ -41,6 +41,8 @@ class Settings:
     max_probe_urls: int = 1500
     allow_ipv6: bool = True
     verify_hls_segment: bool = True
+    segment_sample_bytes: int = 4096
+    min_speed_kbps: float = 0.0
     circuit_breaker_failures: int = 3
     cooldown_hours: int = 12
     stale_days: int = 7
@@ -73,6 +75,8 @@ class Settings:
             max_probe_urls=int(data.get("max_probe_urls", defaults.max_probe_urls)),
             allow_ipv6=bool(data.get("allow_ipv6", defaults.allow_ipv6)),
             verify_hls_segment=bool(data.get("verify_hls_segment", defaults.verify_hls_segment)),
+            segment_sample_bytes=int(data.get("segment_sample_bytes", defaults.segment_sample_bytes)),
+            min_speed_kbps=float(data.get("min_speed_kbps", defaults.min_speed_kbps)),
             circuit_breaker_failures=int(data.get("circuit_breaker_failures", defaults.circuit_breaker_failures)),
             cooldown_hours=int(data.get("cooldown_hours", defaults.cooldown_hours)),
             stale_days=int(data.get("stale_days", defaults.stale_days)),

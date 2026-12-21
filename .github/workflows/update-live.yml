@@ -1,9 +1,9 @@
 name: Update IPTV Live Sources
 
 on:
-  schedule:
-    # Run every 6 hours (UTC)
-    - cron: "0 */6 * * *"
+  # Temporarily disabled: live sources are now probed & synced locally via ./update_live_local.sh
+  # schedule:
+  #   - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:

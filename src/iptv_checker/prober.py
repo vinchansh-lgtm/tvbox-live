@@ -128,11 +128,25 @@ class StreamProber:
                 error="too_short",
             )
 
+        elapsed_ms = sample.total_ms if sample.total_ms > 0 else sample.ttfb_ms
+        if self.settings.min_speed_kbps > 0 and elapsed_ms > 0:
+            speed_kbps = (len(sample.body) / 1024.0) / (elapsed_ms / 1000.0)
+            if speed_kbps < self.settings.min_speed_kbps:
+                return ProbeResult(
+                    url=url,
+                    ok=False,
+                    status_code=sample.status_code,
+                    latency_ms=elapsed_ms,
+                    stream_type="direct",
+                    bytes_read=len(sample.body),
+                    error=f"too_slow:{speed_kbps:.0f}KB/s",
+                )
+
         return ProbeResult(
             url=url,
             ok=True,
             status_code=sample.status_code,
-            latency_ms=sample.ttfb_ms,
+            latency_ms=elapsed_ms,
             stream_type="direct",
             bytes_read=len(sample.body),
         )
@@ -212,9 +226,10 @@ class StreamProber:
                 bytes_read=len(playlist_bytes),
             )
 
-        # Verify first media segment actually returns non-HTML bytes
+        # Verify first media segment actually returns non-HTML bytes at acceptable speed
+        sample_size = max(_SEGMENT_SAMPLE_BYTES, self.settings.segment_sample_bytes)
         try:
-            seg = await self.client.fetch_sample(next_uri, max_bytes=_SEGMENT_SAMPLE_BYTES)
+            seg = await self.client.fetch_sample(next_uri, max_bytes=sample_size)
         except Exception as exc:
             return ProbeResult(
                 url=original_url,
@@ -224,22 +239,36 @@ class StreamProber:
                 error=f"segment_error:{type(exc).__name__}",
             )
 
+        seg_elapsed_ms = seg.total_ms if seg.total_ms > 0 else seg.ttfb_ms
         if seg.status_code not in (200, 206) or len(seg.body) < 128 or _looks_like_html(seg.body):
             return ProbeResult(
                 url=original_url,
                 ok=False,
                 status_code=seg.status_code,
-                latency_ms=base_latency_ms + seg.ttfb_ms,
+                latency_ms=base_latency_ms + seg_elapsed_ms,
                 stream_type="hls",
                 bytes_read=len(seg.body),
                 error=f"segment_invalid_{seg.status_code}",
             )
 
+        if self.settings.min_speed_kbps > 0 and seg_elapsed_ms > 0:
+            speed_kbps = (len(seg.body) / 1024.0) / (seg_elapsed_ms / 1000.0)
+            if speed_kbps < self.settings.min_speed_kbps:
+                return ProbeResult(
+                    url=original_url,
+                    ok=False,
+                    status_code=seg.status_code,
+                    latency_ms=base_latency_ms + seg_elapsed_ms,
+                    stream_type="hls",
+                    bytes_read=len(seg.body),
+                    error=f"segment_too_slow:{speed_kbps:.0f}KB/s",
+                )
+
         return ProbeResult(
             url=original_url,
             ok=True,
             status_code=seg.status_code,
-            latency_ms=base_latency_ms + seg.ttfb_ms,
+            latency_ms=base_latency_ms + seg_elapsed_ms,
             stream_type="hls",
             bytes_read=len(seg.body),
         )

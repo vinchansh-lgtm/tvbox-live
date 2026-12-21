@@ -22,6 +22,7 @@ class HttpSample:
     content_type: str
     body: bytes
     ttfb_ms: float
+    total_ms: float = 0.0
 
 
 class AsyncHttpClient:
@@ -149,12 +150,14 @@ class AsyncHttpClient:
                     total += min(len(chunk), remaining)
                     if total >= max_bytes:
                         break
+        total_ms = (time.perf_counter() - start) * 1000.0
         return HttpSample(
             status_code=status_code,
             final_url=final_url,
             content_type=content_type,
             body=b"".join(chunks),
             ttfb_ms=ttfb_ms,
+            total_ms=total_ms,
         )
 
     def _fetch_sample_urllib(
@@ -178,12 +181,14 @@ class AsyncHttpClient:
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
                 ttfb_ms = (time.perf_counter() - start) * 1000.0
                 body = resp.read(max_bytes)
+                total_ms = (time.perf_counter() - start) * 1000.0
                 return HttpSample(
                     status_code=int(getattr(resp, "status", 200)),
                     final_url=resp.geturl(),
                     content_type=resp.headers.get("Content-Type", ""),
                     body=body,
                     ttfb_ms=ttfb_ms,
+                    total_ms=total_ms,
                 )
         except urllib.error.HTTPError as exc:
             ttfb_ms = (time.perf_counter() - start) * 1000.0
