@@ -4,7 +4,7 @@
       "name": "fanmingming-ipv6",
       "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
       "format": "m3u",
-      "enabled": true,
+      "enabled": false,
       "priority": 5,
       "skip_probe": true
     },
@@ -12,7 +12,7 @@
       "name": "vbskycn-ipv6",
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv6.m3u",
       "format": "m3u",
-      "enabled": true,
+      "enabled": false,
       "priority": 8,
       "skip_probe": true
     },

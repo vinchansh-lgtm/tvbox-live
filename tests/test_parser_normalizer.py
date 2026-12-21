@@ -11,6 +11,7 @@ from iptv_checker.models import UpstreamSource
 from iptv_checker.normalizer import (
     channel_sort_key,
     classify_channel,
+    host_priority_tier,
     is_valid_stream_url,
     normalize_channel_name,
 )
@@ -94,6 +95,28 @@ http://hk.example.com/news.m3u8
         entries = parse_playlist(m3u, hk_source, self.settings)
         self.assertEqual(len(entries), 1)
         self.assertEqual(entries[0].group, "港澳台频道")
+
+    def test_host_priority_tier_and_blocked_hosts(self) -> None:
+        settings = Settings(
+            prefer_china_direct=True,
+            preferred_hosts=["180.154.73.87"],
+            deprioritized_hosts=["192.151.150.154"],
+            blocked_hosts=["2409:8087:8:21::18"],
+        )
+        self.assertEqual(host_priority_tier("http://180.154.73.87:58888/rtp/233.18.204.188:5140", settings), 0)
+        self.assertEqual(host_priority_tier("http://111.196.133.116:20000/rtp/239.3.1.54:4120", settings), 0)
+        self.assertEqual(host_priority_tier("https://cdn.example.com/live.m3u8", settings), 1)
+        self.assertEqual(host_priority_tier("http://192.151.150.154/live/cctv1hd.m3u8", settings), 2)
+
+        m3u = """#EXTM3U
+#EXTINF:-1 group-title="央视",CCTV1
+http://[2409:8087:8:21::18]:6610/live.m3u8
+#EXTINF:-1 group-title="央视",CCTV1
+http://180.154.73.87:58888/rtp/233.18.204.188:5140
+"""
+        entries = parse_playlist(m3u, self.source, settings)
+        self.assertEqual(len(entries), 1)
+        self.assertIn("180.154.73.87", entries[0].url)
 
 
 if __name__ == "__main__":

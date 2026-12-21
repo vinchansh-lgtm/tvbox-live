@@ -8,7 +8,7 @@ from .config import Settings, load_settings, load_sources
 from .generator import group_and_trim_streams, write_outputs
 from .http_client import AsyncHttpClient
 from .models import ChannelEntry, RankedStream, RunSummary, UpstreamSource, UpstreamStat
-from .normalizer import is_ipv6_url
+from .normalizer import host_priority_tier, is_ipv6_url
 from .parser import parse_playlist
 from .prober import StreamProber
 from .state_store import HealthStateStore, format_iso, utc_now
@@ -130,9 +130,10 @@ async def run_pipeline(
             else:
                 urls_to_probe.append(url)
 
-        # Prioritize previously healthy URLs if total exceeds max_probe_urls
+        # Prioritize China-direct / preferred hosts and previously healthy URLs if total exceeds max_probe_urls
         urls_to_probe.sort(
             key=lambda u: (
+                host_priority_tier(u, settings),
                 -(state.records[u].score() if u in state.records else 0.0),
                 probe_candidates[u].source_priority,
             )

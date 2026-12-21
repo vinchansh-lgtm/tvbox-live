@@ -52,6 +52,10 @@ class Settings:
     blacklist_keywords: list[str] = field(default_factory=lambda: list(DEFAULT_BLACKLIST_KEYWORDS))
     channel_aliases: dict[str, str] = field(default_factory=dict)
     keep_unknown_groups: bool = True
+    prefer_china_direct: bool = True
+    preferred_hosts: list[str] = field(default_factory=list)
+    deprioritized_hosts: list[str] = field(default_factory=list)
+    blocked_hosts: list[str] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Settings:
@@ -82,6 +86,10 @@ class Settings:
             blacklist_keywords=list(data.get("blacklist_keywords", defaults.blacklist_keywords)),
             channel_aliases=dict(data.get("channel_aliases", defaults.channel_aliases)),
             keep_unknown_groups=bool(data.get("keep_unknown_groups", defaults.keep_unknown_groups)),
+            prefer_china_direct=bool(data.get("prefer_china_direct", defaults.prefer_china_direct)),
+            preferred_hosts=list(data.get("preferred_hosts", defaults.preferred_hosts)),
+            deprioritized_hosts=list(data.get("deprioritized_hosts", defaults.deprioritized_hosts)),
+            blocked_hosts=list(data.get("blocked_hosts", defaults.blocked_hosts)),
         )
 
 

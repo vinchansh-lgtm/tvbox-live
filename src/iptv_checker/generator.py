@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .config import Settings
 from .models import RankedStream, RunSummary
-from .normalizer import channel_sort_key
+from .normalizer import channel_sort_key, host_priority_tier
 
 
 def group_and_trim_streams(
@@ -39,7 +39,13 @@ def group_and_trim_streams(
 
             ipv6_items.sort(key=lambda x: (x.entry.source_priority, x.latency_ms, x.entry.url))
             ipv4_items.sort(
-                key=lambda x: (-x.score, x.latency_ms, x.entry.source_priority, x.entry.url)
+                key=lambda x: (
+                    host_priority_tier(x.entry.url, settings),
+                    -x.score,
+                    x.latency_ms,
+                    x.entry.source_priority,
+                    x.entry.url,
+                )
             )
 
             ordered_channels[ch_name] = (

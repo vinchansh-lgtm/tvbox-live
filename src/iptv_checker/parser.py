@@ -6,6 +6,7 @@ from .config import Settings
 from .models import ChannelEntry, UpstreamSource
 from .normalizer import (
     classify_channel,
+    extract_host,
     is_blacklisted,
     is_valid_stream_url,
     normalize_channel_name,
@@ -139,6 +140,8 @@ def _append_entry(
 ) -> None:
     allow_ipv6 = settings.allow_ipv6 or source.skip_probe
     if not raw_name or not is_valid_stream_url(url, allow_ipv6=allow_ipv6):
+        return
+    if settings.blocked_hosts and extract_host(url) in {h.lower() for h in settings.blocked_hosts}:
         return
     if is_blacklisted(raw_name, raw_group, settings):
         return

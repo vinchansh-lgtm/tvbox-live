@@ -149,6 +149,47 @@ _DOC_HINTS = ("纪录", "纪实", "地理", "探索", "discovery", "科教", "�
 _MOVIE_HINTS = ("影视", "电影", "剧场", "影院", "轮播", "newtv", "ihot", "chc", "爱上4k")
 
 
+_CHINA_IPV4_PREFIXES = (
+    "27.", "36.", "39.", "42.", "58.", "59.", "60.", "61.",
+    "101.", "106.", "110.", "111.", "112.", "113.", "114.", "115.",
+    "116.", "117.", "118.", "119.", "120.", "121.", "122.", "123.",
+    "124.", "125.", "171.", "175.", "180.", "182.", "183.", "202.",
+    "211.", "218.", "219.", "220.", "221.", "222.", "223.",
+)
+
+
+def extract_host(url: str) -> str:
+    return (urlparse(url.strip()).hostname or "").lower()
+
+
+def is_china_direct_url(url: str) -> bool:
+    """Heuristic for domestic Chinese ISP direct/multicast-proxy streams (fast from mainland China)."""
+    parsed = urlparse(url.strip())
+    host = (parsed.hostname or "").lower()
+    path = parsed.path.lower()
+    if not host:
+        return False
+    if host.endswith(".cn"):
+        return True
+    if "/rtp/" in path or "/udp/" in path or "/tsfile/live/" in path:
+        return True
+    if host.startswith(_CHINA_IPV4_PREFIXES):
+        return True
+    return False
+
+
+def host_priority_tier(url: str, settings: Settings) -> int:
+    """Return routing tier: 0=preferred/China-direct, 1=normal, 2=deprioritized overseas relay."""
+    host = extract_host(url)
+    if host in {h.lower() for h in settings.preferred_hosts}:
+        return 0
+    if host in {h.lower() for h in settings.deprioritized_hosts}:
+        return 2
+    if settings.prefer_china_direct and is_china_direct_url(url):
+        return 0
+    return 1
+
+
 def is_ipv6_url(url: str) -> bool:
     """Return True if the URL hostname is an explicit IPv6 literal."""
     parsed = urlparse(url.strip())
