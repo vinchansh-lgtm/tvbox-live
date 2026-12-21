@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T11:46:23Z",
+  "generated_at": "2026-12-21T12:43:43Z",
   "published": true,
   "abort_reason": null,
   "upstream_total": 7,
@@ -7,15 +7,15 @@
   "raw_entries": 2279,
   "unique_urls": 2182,
   "probed_urls": 1500,
-  "skipped_cooldown": 626,
-  "healthy_urls": 1072,
+  "skipped_cooldown": 654,
+  "healthy_urls": 1097,
   "ipv6_passthrough_urls": 0,
-  "output_channels": 173,
-  "output_streams": 614,
+  "output_channels": 172,
+  "output_streams": 620,
   "group_counts": {
-    "央视频道": 186,
-    "卫视频道": 205,
-    "港澳台频道": 223
+    "央视频道": 185,
+    "卫视频道": 211,
+    "港澳台频道": 224
   },
   "upstreams": [
     {
