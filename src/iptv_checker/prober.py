@@ -89,10 +89,11 @@ class StreamProber:
                 return ProbeResult(url=url, ok=False, error="probe_timeout")
 
     async def probe_one(self, url: str) -> ProbeResult:
+        initial_bytes = max(_M3U8_MAX_BYTES, self.settings.segment_sample_bytes)
         try:
             sample = await self.client.fetch_sample(
                 url,
-                max_bytes=_M3U8_MAX_BYTES,
+                max_bytes=initial_bytes,
             )
         except Exception as exc:
             return ProbeResult(url=url, ok=False, error=f"fetch_error:{type(exc).__name__}")

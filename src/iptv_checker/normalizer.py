@@ -210,7 +210,8 @@ def is_valid_stream_url(url: str, allow_ipv6: bool = True) -> bool:
     parsed = urlparse(url)
     if parsed.scheme.lower() not in ("http", "https"):
         return False
-    if parsed.path.lower().endswith(".swf"):
+    low_path = parsed.path.lower()
+    if low_path.endswith(".swf") or "/audio/" in low_path:
         return False
     host = parsed.hostname
     if not host:
