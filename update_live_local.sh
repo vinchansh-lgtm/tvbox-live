@@ -26,14 +26,14 @@ echo "---- 本次本地实测结果摘要 ----"
 python3 -c '
 import json
 d = json.load(open("dist/status.json", encoding="utf-8"))
-print(f"生成时间  : {d[\"generated_at\"]}")
-print(f"探测总数  : {d[\"probed_urls\"]} (冷却跳过 {d[\"skipped_cooldown\"]})")
-print(f"实测有效  : {d[\"healthy_urls\"]} 条")
-print(f"输出频道  : {d[\"output_channels\"]} 个频道 / {d[\"output_streams\"]} 条优选线路")
-print(f"分组分布  : {d[\"group_counts\"]}")
-print(f"是否发布  : {d[\"published\"]}")
+print("生成时间  :", d["generated_at"])
+print("探测总数  :", d["probed_urls"], "(冷却跳过", d["skipped_cooldown"], ")")
+print("实测有效  :", d["healthy_urls"], "条")
+print("输出频道  :", d["output_channels"], "个频道 /", d["output_streams"], "条优选线路")
+print("分组分布  :", d["group_counts"])
+print("是否发布  :", d["published"])
 if d.get("abort_reason"):
-    print(f"中止原因  : {d[\"abort_reason\"]}")
+    print("中止原因  :", d["abort_reason"])
 '
 
 echo ""
