@@ -137,7 +137,8 @@ def _append_entry(
     tvg_name: str = "",
     tvg_logo: str = "",
 ) -> None:
-    if not raw_name or not is_valid_stream_url(url, allow_ipv6=settings.allow_ipv6):
+    allow_ipv6 = settings.allow_ipv6 or source.skip_probe
+    if not raw_name or not is_valid_stream_url(url, allow_ipv6=allow_ipv6):
         return
     if is_blacklisted(raw_name, raw_group, settings):
         return
@@ -160,5 +161,6 @@ def _append_entry(
             tvg_name=tvg_name or norm_name,
             tvg_logo=tvg_logo,
             source_priority=source.priority,
+            skip_probe=source.skip_probe,
         )
     )

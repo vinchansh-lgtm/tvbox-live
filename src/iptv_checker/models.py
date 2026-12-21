@@ -14,6 +14,7 @@ class UpstreamSource:
     enabled: bool = True
     priority: int = 100
     default_group: str = ""
+    skip_probe: bool = False
     headers: dict[str, str] = field(default_factory=dict)
 
 
@@ -30,6 +31,7 @@ class ChannelEntry:
     tvg_name: str = ""
     tvg_logo: str = ""
     source_priority: int = 100
+    skip_probe: bool = False
 
 
 @dataclass
@@ -115,6 +117,7 @@ class RankedStream:
     latency_ms: float
     score: float
     stream_type: str = ""
+    is_ipv6: bool = False
 
 
 @dataclass
@@ -140,6 +143,7 @@ class RunSummary:
     probed_urls: int
     skipped_cooldown: int
     healthy_urls: int
+    ipv6_passthrough_urls: int
     output_channels: int
     output_streams: int
     published: bool

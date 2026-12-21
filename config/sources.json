@@ -1,6 +1,22 @@
 {
   "sources": [
     {
+      "name": "fanmingming-ipv6",
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+      "format": "m3u",
+      "enabled": true,
+      "priority": 5,
+      "skip_probe": true
+    },
+    {
+      "name": "vbskycn-ipv6",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv6.m3u",
+      "format": "m3u",
+      "enabled": true,
+      "priority": 8,
+      "skip_probe": true
+    },
+    {
       "name": "vbskycn-ipv4",
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
       "format": "m3u",
@@ -13,13 +29,6 @@
       "format": "m3u",
       "enabled": true,
       "priority": 15
-    },
-    {
-      "name": "joevess-ipv4",
-      "url": "https://raw.githubusercontent.com/joevess/IPTV/main/m3u/iptv.m3u",
-      "format": "m3u",
-      "enabled": true,
-      "priority": 20
     },
     {
       "name": "YanG-1989-Gather",
@@ -58,13 +67,6 @@
       "enabled": true,
       "priority": 30,
       "default_group": "港澳台频道"
-    },
-    {
-      "name": "fanmingming-ipv6",
-      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
-      "format": "m3u",
-      "enabled": false,
-      "priority": 40
     }
   ]
 }

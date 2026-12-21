@@ -37,6 +37,7 @@ class Settings:
     probe_timeout_sec: float = 8.0
     fetch_timeout_sec: float = 15.0
     max_streams_per_channel: int = 5
+    max_ipv6_streams_per_channel: int = 3
     max_probe_urls: int = 1500
     allow_ipv6: bool = True
     verify_hls_segment: bool = True
@@ -62,6 +63,9 @@ class Settings:
             probe_timeout_sec=float(data.get("probe_timeout_sec", defaults.probe_timeout_sec)),
             fetch_timeout_sec=float(data.get("fetch_timeout_sec", defaults.fetch_timeout_sec)),
             max_streams_per_channel=int(data.get("max_streams_per_channel", defaults.max_streams_per_channel)),
+            max_ipv6_streams_per_channel=int(
+                data.get("max_ipv6_streams_per_channel", defaults.max_ipv6_streams_per_channel)
+            ),
             max_probe_urls=int(data.get("max_probe_urls", defaults.max_probe_urls)),
             allow_ipv6=bool(data.get("allow_ipv6", defaults.allow_ipv6)),
             verify_hls_segment=bool(data.get("verify_hls_segment", defaults.verify_hls_segment)),
@@ -106,6 +110,7 @@ def load_sources(path: Path) -> list[UpstreamSource]:
                 enabled=True,
                 priority=int(item.get("priority", 100)),
                 default_group=str(item.get("default_group", "")),
+                skip_probe=bool(item.get("skip_probe", False)),
                 headers=dict(item.get("headers", {})),
             )
         )

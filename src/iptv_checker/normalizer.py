@@ -149,13 +149,27 @@ _DOC_HINTS = ("纪录", "纪实", "地理", "探索", "discovery", "科教", "�
 _MOVIE_HINTS = ("影视", "电影", "剧场", "影院", "轮播", "newtv", "ihot", "chc", "爱上4k")
 
 
+def is_ipv6_url(url: str) -> bool:
+    """Return True if the URL hostname is an explicit IPv6 literal."""
+    parsed = urlparse(url.strip())
+    host = parsed.hostname
+    if not host:
+        return False
+    try:
+        return ipaddress.ip_address(host).version == 6
+    except ValueError:
+        return False
+
+
 def is_valid_stream_url(url: str, allow_ipv6: bool = True) -> bool:
-    """Validate scheme and filter out private/loopback or disallowed IPv6 URLs."""
+    """Validate scheme and filter out private/loopback, legacy Flash, or disallowed IPv6 URLs."""
     url = url.strip()
     if not url:
         return False
     parsed = urlparse(url)
     if parsed.scheme.lower() not in ("http", "https"):
+        return False
+    if parsed.path.lower().endswith(".swf"):
         return False
     host = parsed.hostname
     if not host:

@@ -34,10 +34,18 @@ def group_and_trim_streams(
         ordered_channels: dict[str, list[RankedStream]] = {}
         for ch_name in sorted(channels.keys(), key=channel_sort_key):
             candidates = channels[ch_name]
-            candidates.sort(
+            ipv6_items = [x for x in candidates if x.is_ipv6]
+            ipv4_items = [x for x in candidates if not x.is_ipv6]
+
+            ipv6_items.sort(key=lambda x: (x.entry.source_priority, x.latency_ms, x.entry.url))
+            ipv4_items.sort(
                 key=lambda x: (-x.score, x.latency_ms, x.entry.source_priority, x.entry.url)
             )
-            ordered_channels[ch_name] = candidates[: settings.max_streams_per_channel]
+
+            ordered_channels[ch_name] = (
+                ipv6_items[: settings.max_ipv6_streams_per_channel]
+                + ipv4_items[: settings.max_streams_per_channel]
+            )
         if ordered_channels:
             ordered[group] = ordered_channels
 
@@ -112,6 +120,7 @@ def render_status_json(summary: RunSummary) -> str:
         "probed_urls": summary.probed_urls,
         "skipped_cooldown": summary.skipped_cooldown,
         "healthy_urls": summary.healthy_urls,
+        "ipv6_passthrough_urls": summary.ipv6_passthrough_urls,
         "output_channels": summary.output_channels,
         "output_streams": summary.output_streams,
         "group_counts": summary.group_counts,

@@ -47,6 +47,7 @@ class TestParserAndNormalizer(unittest.TestCase):
         self.assertFalse(is_valid_stream_url("http://127.0.0.1:8080/live.m3u8"))
         self.assertFalse(is_valid_stream_url("http://192.168.1.2/live.m3u8"))
         self.assertFalse(is_valid_stream_url("rtmp://example.com/live"))
+        self.assertFalse(is_valid_stream_url("http://player.cntv.cn/standard/live.swf?id=1"))
 
     def test_parse_m3u(self) -> None:
         m3u = """#EXTM3U

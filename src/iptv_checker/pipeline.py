@@ -8,6 +8,7 @@ from .config import Settings, load_settings, load_sources
 from .generator import group_and_trim_streams, write_outputs
 from .http_client import AsyncHttpClient
 from .models import ChannelEntry, RankedStream, RunSummary, UpstreamSource, UpstreamStat
+from .normalizer import is_ipv6_url
 from .parser import parse_playlist
 from .prober import StreamProber
 from .state_store import HealthStateStore, format_iso, utc_now
@@ -108,12 +109,22 @@ async def run_pipeline(
                 raw_entries.extend(e for e in entries if e.group in allowed_groups)
 
         unique_map = _deduplicate_entries(raw_entries)
-        state.mark_seen(set(unique_map.keys()), now)
+
+        # Separate passthrough IPv6 curated sources from active-probe IPv4 sources
+        passthrough_entries: list[ChannelEntry] = []
+        probe_candidates: dict[str, ChannelEntry] = {}
+        for url, entry in unique_map.items():
+            if entry.skip_probe:
+                passthrough_entries.append(entry)
+            else:
+                probe_candidates[url] = entry
+
+        state.mark_seen(set(probe_candidates.keys()), now)
 
         # 2. Filter out URLs currently in circuit-breaker cooldown
         urls_to_probe: list[str] = []
         skipped_cooldown = 0
-        for url in unique_map:
+        for url in probe_candidates:
             if state.is_in_cooldown(url, now):
                 skipped_cooldown += 1
             else:
@@ -123,35 +134,51 @@ async def run_pipeline(
         urls_to_probe.sort(
             key=lambda u: (
                 -(state.records[u].score() if u in state.records else 0.0),
-                unique_map[u].source_priority,
+                probe_candidates[u].source_priority,
             )
         )
         if len(urls_to_probe) > settings.max_probe_urls:
             urls_to_probe = urls_to_probe[: settings.max_probe_urls]
 
         logger.info(
-            "Fetched %d raw entries (%d unique URLs), probing %d (skipped %d in cooldown)",
+            "Fetched %d raw entries (%d unique URLs: %d passthrough IPv6, %d probe candidates), probing %d (skipped %d in cooldown)",
             len(raw_entries),
             len(unique_map),
+            len(passthrough_entries),
+            len(probe_candidates),
             len(urls_to_probe),
             skipped_cooldown,
         )
 
-        # 3. Probe streams concurrently
+        # 3. Probe IPv4 streams concurrently
         prober = StreamProber(client, settings)
         probe_results = await prober.probe_many(urls_to_probe)
 
     # 4. Update health scores and collect passing streams
     ranked: list[RankedStream] = []
+    for entry in passthrough_entries:
+        ranked.append(
+            RankedStream(
+                entry=entry,
+                latency_ms=0.0,
+                score=100.0,
+                stream_type="ipv6_passthrough",
+                is_ipv6=True,
+            )
+        )
+
+    probed_healthy = 0
     for url, res in probe_results.items():
         health = state.record_probe(res, settings, now)
         if res.ok:
+            probed_healthy += 1
             ranked.append(
                 RankedStream(
-                    entry=unique_map[url],
+                    entry=probe_candidates[url],
                     latency_ms=round(res.latency_ms, 1),
                     score=health.score(),
                     stream_type=res.stream_type,
+                    is_ipv6=is_ipv6_url(url),
                 )
             )
 
@@ -186,7 +213,8 @@ async def run_pipeline(
         unique_urls=len(unique_map),
         probed_urls=len(urls_to_probe),
         skipped_cooldown=skipped_cooldown,
-        healthy_urls=len(ranked),
+        healthy_urls=probed_healthy,
+        ipv6_passthrough_urls=len(passthrough_entries),
         output_channels=output_channels,
         output_streams=output_streams,
         published=published and not dry_run,
