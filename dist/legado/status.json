@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:17:02Z",
+  "generated_at": "2026-12-30T06:58:13Z",
   "published": true,
   "abort_reason": null,
   "upstream_total": 3,
@@ -7,10 +7,10 @@
   "raw_sources": 1003,
   "filtered_sources": 761,
   "unique_sources": 420,
-  "probed_sources": 112,
-  "skipped_cooldown": 308,
-  "healthy_sources": 111,
-  "top_sources": 100,
+  "probed_sources": 414,
+  "skipped_cooldown": 6,
+  "healthy_sources": 78,
+  "top_sources": 78,
   "upstreams": [
     {
       "name": "XIU2-Yuedu",
