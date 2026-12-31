@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-31T07:01:31Z",
+  "generated_at": "2026-12-31T20:03:33Z",
   "published": true,
   "abort_reason": null,
   "upstream_total": 3,
   "upstream_ok": 3,
-  "raw_sources": 1003,
-  "filtered_sources": 761,
-  "unique_sources": 420,
-  "probed_sources": 414,
-  "skipped_cooldown": 6,
-  "healthy_sources": 85,
-  "top_sources": 85,
+  "raw_sources": 643,
+  "filtered_sources": 472,
+  "unique_sources": 410,
+  "probed_sources": 115,
+  "skipped_cooldown": 295,
+  "healthy_sources": 99,
+  "top_sources": 99,
   "upstreams": [
     {
       "name": "XIU2-Yuedu",
@@ -24,16 +24,16 @@
       "name": "liufuyou-yck-novel",
       "url": "https://raw.githubusercontent.com/liufuyou/read/main/sources/yck-novel.json",
       "ok": true,
-      "raw_count": 267,
-      "kept_count": 155,
+      "raw_count": 233,
+      "kept_count": 138,
       "error": ""
     },
     {
       "name": "liufuyou-yiove-novel",
       "url": "https://raw.githubusercontent.com/liufuyou/read/main/sources/yiove-novel.json",
       "ok": true,
-      "raw_count": 714,
-      "kept_count": 598,
+      "raw_count": 388,
+      "kept_count": 326,
       "error": ""
     }
   ]
